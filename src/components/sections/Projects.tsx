@@ -2,83 +2,106 @@
 
 import React, { useState } from 'react';
 import { projectsData, Project } from '@/lib/projects-data';
-import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-react';
+import { ArrowUpRight, Code2, ExternalLink, Github, X, Sparkles, FolderDot, Monitor, ImageIcon } from 'lucide-react';
 
 const Projects: React.FC = () => {
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+    const [previewMode, setPreviewMode] = useState(false);
 
-    // Color schemes for variety
-    const colorSchemes = [
-        { gradient: 'from-blue-500 to-violet-500', glow: 'group-hover:shadow-blue-500/20', accent: 'text-blue-400', border: 'hover:border-blue-500/30' },
-        { gradient: 'from-emerald-500 to-cyan-500', glow: 'group-hover:shadow-emerald-500/20', accent: 'text-emerald-400', border: 'hover:border-emerald-500/30' },
-        { gradient: 'from-orange-500 to-rose-500', glow: 'group-hover:shadow-orange-500/20', accent: 'text-orange-400', border: 'hover:border-orange-500/30' },
-        { gradient: 'from-violet-500 to-pink-500', glow: 'group-hover:shadow-violet-500/20', accent: 'text-violet-400', border: 'hover:border-violet-500/30' },
-        { gradient: 'from-cyan-500 to-blue-500', glow: 'group-hover:shadow-cyan-500/20', accent: 'text-cyan-400', border: 'hover:border-cyan-500/30' },
-    ];
+    const handleCloseModal = () => {
+        setSelectedProject(null);
+        setPreviewMode(false);
+    };
 
     return (
-        <section id="projects" className="py-28 px-6 relative bg-zinc-950">
-            {/* Background Glow */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[128px]"></div>
-            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-violet-600/5 rounded-full blur-[128px]"></div>
+        <section id="projects" className="py-32 px-6 relative bg-white overflow-hidden">
+            {/* Elegant Background Accents */}
+            <div className="absolute top-0 left-0 w-full h-full opacity-40 pointer-events-none">
+                <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-rose-100/20 rounded-full blur-3xl"></div>
+                <div className="absolute bottom-40 right-1/4 w-[500px] h-[500px] bg-indigo-100/20 rounded-full blur-3xl"></div>
+            </div>
 
-            {/* Top Border */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-zinc-700 to-transparent"></div>
-
-            <div className="max-w-6xl mx-auto relative z-10">
+            <div className="max-w-7xl mx-auto relative z-10">
                 {/* Section Header */}
-                <div className="mb-16">
-                    <p className="text-blue-400 text-sm font-semibold mb-4 tracking-wider uppercase">Portfolio</p>
-                    <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                        Projets <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">sélectionnés</span>
+                <div className="w-full mb-24 flex flex-col items-center text-center relative">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 shadow-sm mb-6">
+                        <Sparkles className="w-4 h-4 text-indigo-400" />
+                        <span className="text-zinc-600 font-mono-tech text-[10px] uppercase tracking-[0.2em] font-bold">
+                            Réalisations
+                        </span>
+                    </div>
+                    <h2 className="text-5xl md:text-7xl font-heading font-extrabold text-zinc-800 leading-[1.1] tracking-tight mb-6 max-w-4xl">
+                        Des Projets <br/>
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-fuchsia-400 to-indigo-400">
+                            Inspirants & Performants.
+                        </span>
                     </h2>
-                    <p className="text-zinc-400 text-lg max-w-xl">
-                        Une sélection de mes réalisations les plus impactantes.
+                    <p className="text-zinc-500 font-body text-xl max-w-2xl leading-relaxed">
+                        Découvrez une sélection de réalisations où l'expérience utilisateur et les besoins business se rencontrent avec élégance.
                     </p>
                 </div>
 
-                {/* Projects Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {/* Ultra-Premium Bento Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[400px]">
                     {projectsData.map((project, index) => {
-                        const colors = colorSchemes[index % colorSchemes.length];
+                        // Bento logic
+                        const isLarge = index === 0;
+                        const isWide = index === 3;
+                        const isTall = index === 1;
+
+                        const colSpan = isLarge ? 'md:col-span-2 lg:col-span-2' : isWide ? 'md:col-span-2 lg:col-span-2' : 'col-span-1';
+                        const rowSpan = isLarge ? 'row-span-2' : isTall ? 'row-span-2' : 'row-span-1';
+
                         return (
                             <div
                                 key={project.title}
                                 onClick={() => setSelectedProject(project)}
-                                className={`group relative bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-2xl p-6 cursor-pointer transition-all duration-500 hover:-translate-y-1 hover:shadow-xl ${colors.glow} ${colors.border} ${index === 0 ? 'md:col-span-2' : ''
-                                    }`}
+                                className={`${colSpan} ${rowSpan} group relative rounded-[2.5rem] overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-700 hover:-translate-y-2 bg-stone-100 border border-stone-200/50`}
                             >
-                                {/* Gradient Accent Line */}
-                                <div className={`absolute top-0 left-6 right-6 h-px bg-gradient-to-r ${colors.gradient} opacity-0 group-hover:opacity-100 transition-opacity`}></div>
+                                {/* Image / Gradient Background */}
+                                {project.image ? (
+                                    <div 
+                                        className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110"
+                                        style={{ backgroundImage: `url(${project.image})` }}
+                                    ></div>
+                                ) : (
+                                    <div className="absolute inset-0 bg-gradient-to-br from-stone-100 to-stone-200 transition-transform duration-1000 group-hover:scale-110"></div>
+                                )}
+                                
+                                {/* Overlay Gradient for Readability */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
 
-                                <div className="flex items-start justify-between mb-4">
-                                    <div>
-                                        <h3 className={`text-xl font-semibold text-white group-hover:${colors.accent} transition-colors mb-2`}>
-                                            {project.title}
-                                        </h3>
-                                        <p className="text-zinc-400 text-sm leading-relaxed line-clamp-2">
-                                            {project.description}
-                                        </p>
-                                    </div>
-                                    <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${colors.gradient} flex items-center justify-center text-white shrink-0 ml-4 opacity-0 group-hover:opacity-100 transition-all group-hover:scale-110`}>
-                                        <ArrowUpRight className="w-5 h-5" />
-                                    </div>
+                                {/* Floating Icon Top Right */}
+                                <div className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 -translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                                    <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform duration-500" />
                                 </div>
 
-                                <div className="flex flex-wrap gap-2 mt-4">
-                                    {project.technologies.slice(0, 4).map((tech) => (
-                                        <span
-                                            key={tech}
-                                            className="px-3 py-1 text-xs font-medium text-zinc-300 bg-zinc-800/80 rounded-full border border-zinc-700/50"
-                                        >
-                                            {tech}
-                                        </span>
-                                    ))}
-                                    {project.technologies.length > 4 && (
-                                        <span className="px-3 py-1 text-xs text-zinc-500 bg-zinc-800/50 rounded-full">
-                                            +{project.technologies.length - 4}
-                                        </span>
-                                    )}
+                                {/* Content Bottom */}
+                                <div className="absolute inset-x-0 bottom-0 p-8 md:p-10 flex flex-col justify-end h-full">
+                                    <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                                        <h3 className="text-3xl md:text-4xl font-heading font-extrabold text-white mb-3 leading-tight drop-shadow-lg">
+                                            {project.title}
+                                        </h3>
+                                        <p className="text-white/80 font-body text-lg leading-relaxed mb-6 line-clamp-2 md:line-clamp-3 opacity-0 group-hover:opacity-100 h-0 group-hover:h-auto transition-all duration-500 overflow-hidden text-ellipsis drop-shadow-md">
+                                            {project.description}
+                                        </p>
+                                        
+                                        <div className="flex flex-wrap gap-2">
+                                            {project.technologies.slice(0, 3).map((tech) => (
+                                                <span
+                                                    key={tech}
+                                                    className="px-4 py-1.5 text-[10px] sm:text-xs font-mono-tech font-bold text-white bg-white/20 backdrop-blur-sm rounded-full border border-white/30"
+                                                >
+                                                    {tech}
+                                                </span>
+                                            ))}
+                                            {project.technologies.length > 3 && (
+                                                <span className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white text-xs font-bold">
+                                                    +{project.technologies.length - 3}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         );
@@ -86,78 +109,157 @@ const Projects: React.FC = () => {
                 </div>
             </div>
 
-            {/* Modal */}
+            {/* Focus Mode (Modal) */}
             {selectedProject && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4"
-                    onClick={() => setSelectedProject(null)}
+                    className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10 animate-fade-in"
+                    onClick={handleCloseModal}
                 >
-                    <div className="absolute inset-0 bg-black/90 backdrop-blur-md"></div>
+                    <div className="absolute inset-0 bg-stone-900/80 backdrop-blur-sm"></div>
 
                     <div
-                        className="relative w-full max-w-2xl bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh] animate-fade-in-up"
+                        className="relative w-full max-w-5xl bg-white border border-stone-200 rounded-[3rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.15)] flex flex-col max-h-[90vh] animate-fade-in-up"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Header with gradient */}
-                        <div className="relative p-8 border-b border-zinc-800 bg-gradient-to-br from-blue-900/20 via-violet-900/20 to-transparent">
-                            <div className="flex items-start justify-between">
-                                <div>
-                                    <h2 className="text-2xl font-bold text-white mb-2">{selectedProject.title}</h2>
-                                    <p className="text-zinc-400">{selectedProject.description}</p>
+                        {/* Header Area (Image or Iframe) */}
+                        <div className={`relative w-full overflow-hidden shrink-0 transition-all duration-700 ${previewMode ? 'h-[60vh] md:h-[70vh]' : 'h-64 md:h-80'}`}>
+                            {previewMode && selectedProject.liveUrl ? (
+                                <div className="w-full h-full bg-stone-100 relative">
+                                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-rose-400"></div>
+                                    </div>
+                                    <iframe 
+                                        src={selectedProject.liveUrl} 
+                                        className="relative z-10 w-full h-full border-0 bg-white"
+                                        title={`Preview of ${selectedProject.title}`}
+                                        loading="lazy"
+                                    />
                                 </div>
+                            ) : (
+                                <>
+                                    {selectedProject.image ? (
+                                        <div 
+                                            className="absolute inset-0 bg-cover bg-center"
+                                            style={{ backgroundImage: `url(${selectedProject.image})` }}
+                                        ></div>
+                                    ) : (
+                                        <div className="absolute inset-0 bg-gradient-to-br from-rose-100 to-indigo-100 flex items-center justify-center">
+                                            <FolderDot className="w-32 h-32 text-white opacity-50" />
+                                        </div>
+                                    )}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent pointer-events-none"></div>
+                                    
+                                    <div className="absolute bottom-0 left-0 p-10 md:p-12 w-full z-10 translate-y-8 pointer-events-none">
+                                        <p className="text-rose-500 font-mono-tech text-xs mb-3 uppercase tracking-[0.3em] font-bold drop-shadow-[0_2px_4px_rgba(255,255,255,0.8)]">Découverte du projet</p>
+                                        <h2 className="text-4xl md:text-6xl font-heading font-extrabold text-zinc-900 leading-tight drop-shadow-[0_4px_8px_rgba(255,255,255,0.5)]">{selectedProject.title}</h2>
+                                    </div>
+                                </>
+                            )}
+
+                            {/* Top Right Controls */}
+                            <div className="absolute top-6 right-6 flex items-center gap-3 z-30">
+                                {!previewMode && selectedProject.liveUrl && (
+                                    <button 
+                                        onClick={(e) => { e.stopPropagation(); setPreviewMode(true); }}
+                                        className="px-5 py-3 rounded-full bg-zinc-900/90 hover:bg-rose-500 backdrop-blur-md text-white font-heading font-bold text-sm tracking-wide transition-all duration-300 shadow-xl flex items-center gap-3 group border border-white/10"
+                                    >
+                                        <Monitor className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                                        Prévisualiser le site
+                                    </button>
+                                )}
+                                
+                                {previewMode && (
+                                    <button 
+                                        onClick={(e) => { e.stopPropagation(); setPreviewMode(false); }}
+                                        className="px-5 py-3 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-stone-200 text-zinc-800 font-heading font-bold text-sm tracking-wide transition-all duration-300 shadow-xl flex items-center gap-3 group"
+                                    >
+                                        <ImageIcon className="w-4 h-4 group-hover:text-rose-500 transition-colors" />
+                                        Fermer l'aperçu
+                                    </button>
+                                )}
+
                                 <button
-                                    onClick={() => setSelectedProject(null)}
-                                    className="w-10 h-10 rounded-full bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+                                    onClick={handleCloseModal}
+                                    className="w-12 h-12 rounded-full bg-white/80 backdrop-blur-md shadow-sm border border-stone-200 hover:bg-white flex items-center justify-center text-zinc-800 transition-all shrink-0 hover:rotate-90 group"
                                 >
-                                    <X className="w-5 h-5" />
+                                    <X className="w-5 h-5 group-hover:text-rose-500" />
                                 </button>
                             </div>
                         </div>
 
-                        {/* Content */}
-                        <div className="p-8 overflow-y-auto">
-                            <div className="mb-8">
-                                <h3 className="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4">À propos</h3>
-                                <p className="text-zinc-300 leading-relaxed">{selectedProject.longDescription}</p>
-                            </div>
+                        {/* Content Area */}
+                        <div className="p-10 md:p-12 md:pt-16 overflow-y-auto custom-scrollbar flex-1 bg-white">
+                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
+                                <div className="lg:col-span-2 space-y-12">
+                                    <div className="flex flex-wrap gap-2 mb-8">
+                                        {selectedProject.technologies.map(tech => (
+                                            <span key={tech} className="px-5 py-2 bg-stone-50 text-zinc-600 font-mono-tech text-xs font-bold shadow-sm rounded-full border border-stone-200">
+                                                {tech}
+                                            </span>
+                                        ))}
+                                    </div>
+                                    <div>
+                                        <h3 className="text-2xl font-heading font-bold text-zinc-800 mb-6 flex items-center gap-3">
+                                            <span className="w-2 h-2 rounded-full bg-rose-400"></span>
+                                            L'Histoire du Projet
+                                        </h3>
+                                        <p className="text-zinc-600 font-body text-lg leading-relaxed">{selectedProject.description}</p>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-2xl font-heading font-bold text-zinc-800 mb-6 flex items-center gap-3">
+                                            <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
+                                            Notre Approche
+                                        </h3>
+                                        <p className="text-zinc-600 font-body text-lg leading-relaxed whitespace-pre-wrap">{selectedProject.longDescription}</p>
+                                    </div>
+                                </div>
+                                <div className="space-y-8">
+                                    {/* Action Buttons */}
+                                    <div className="flex flex-col gap-4">
+                                        {selectedProject.liveUrl ? (
+                                            <button
+                                                onClick={() => setPreviewMode(true)}
+                                                className="w-full py-5 bg-zinc-900 hover:bg-rose-500 text-white font-heading font-bold rounded-full text-center transition-all flex items-center justify-center gap-3 shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 active:scale-95 duration-300"
+                                            >
+                                                <Monitor className="w-5 h-5" />
+                                                Tester en direct
+                                            </button>
+                                        ) : null}
+                                        {selectedProject.liveUrl && (
+                                            <a
+                                                href={selectedProject.liveUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="w-full py-5 bg-white hover:bg-stone-50 text-zinc-800 font-heading font-bold rounded-full text-center transition-all flex items-center justify-center gap-3 border border-stone-200 shadow-sm hover:shadow-md hover:-translate-y-1 active:scale-95 duration-300"
+                                            >
+                                                <ExternalLink className="w-5 h-5" />
+                                                Site Officiel
+                                            </a>
+                                        )}
+                                        {selectedProject.githubUrl && (
+                                            <a
+                                                href={selectedProject.githubUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="w-full py-5 bg-stone-50 hover:bg-stone-100 text-zinc-800 font-heading font-bold rounded-full text-center transition-all flex items-center justify-center gap-3 border border-stone-200 shadow-sm hover:shadow-md hover:-translate-y-1 active:scale-95 duration-300"
+                                            >
+                                                <Github className="w-5 h-5" />
+                                                Code Source
+                                            </a>
+                                        )}
+                                    </div>
 
-                            <div>
-                                <h3 className="text-sm font-semibold text-violet-400 uppercase tracking-wider mb-4">Technologies</h3>
-                                <div className="flex flex-wrap gap-2">
-                                    {selectedProject.technologies.map((tech) => (
-                                        <span
-                                            key={tech}
-                                            className="px-4 py-2 text-sm font-medium text-zinc-200 bg-zinc-800 rounded-lg border border-zinc-700 hover:border-blue-500/50 transition-colors"
-                                        >
-                                            {tech}
-                                        </span>
-                                    ))}
+                                    {/* Abstract Visual Detail */}
+                                    <div className="p-8 bg-stone-50 rounded-[2.5rem] border border-stone-200 flex items-center justify-center">
+                                       <div className="text-center">
+                                            <div className="w-16 h-16 mx-auto rounded-full bg-white shadow-sm border border-rose-100 flex items-center justify-center mb-4 text-rose-400">
+                                                <Sparkles className="w-6 h-6" />
+                                            </div>
+                                            <p className="text-xs font-mono-tech uppercase tracking-widest text-zinc-400 font-bold">Fait avec passion.</p>
+                                       </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        {/* Footer */}
-                        <div className="p-6 border-t border-zinc-800 flex gap-3">
-                            {selectedProject.liveUrl && (
-                                <a
-                                    href={selectedProject.liveUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex-1 py-3 bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white font-medium rounded-xl text-center transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20"
-                                >
-                                    <ExternalLink className="w-4 h-4" />
-                                    Voir le site
-                                </a>
-                            )}
-                            <a
-                                href={selectedProject.githubUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex-1 py-3 bg-zinc-800 hover:bg-zinc-700 text-white font-medium rounded-xl text-center transition-all flex items-center justify-center gap-2 border border-zinc-700"
-                            >
-                                <Github className="w-4 h-4" />
-                                GitHub
-                            </a>
                         </div>
                     </div>
                 </div>

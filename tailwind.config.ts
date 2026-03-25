@@ -10,11 +10,18 @@ const config: Config = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+                sans: ["var(--font-body)", "system-ui", "sans-serif"],
+                heading: ["var(--font-heading)", "sans-serif"],
+                mono: ["var(--font-mono)", "monospace"],
             },
             colors: {
                 background: "var(--background)",
                 foreground: "var(--foreground)",
+                brand: {
+                    charcoal: "#12141D",
+                    indigo: "#6366F1",
+                    gold: "#F59E0B",
+                }
             },
             backgroundImage: {
                 "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

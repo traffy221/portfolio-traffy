@@ -14,11 +14,11 @@ export const experienceData: Experience[] = [
         location: 'Cameroun',
         period: 'Juin 2024 – Déc. 2024',
         description: [
-            'Définition et mise en œuvre de la stratégie de communication politique et digitale du candidat',
-            'Animation quotidienne des réseaux sociaux (Twitter, Facebook, Instagram) et renforcement de l\'engagement communautaire',
-            'Rédaction de contenus éditoriaux adaptés à chaque plateforme',
-            'Audit de la communication digitale de For You Media Africa avec recommandations concrètes',
-            'Analyse des KPI (portée, engagement, taux de clics) et ajustement de la stratégie'
+            'Accompagnement dans la réflexion et le déploiement d\'une stratégie de communication politique digitale impactante',
+            'Création d\'une véritable communauté engagée à travers l\'animation quotidienne des réseaux sociaux (Twitter, Facebook, Instagram)',
+            'Rédaction de contenus éditoriaux inspirants et adaptés à la sensibilité de chaque plateforme',
+            'Réalisation d\'un audit bienveillant de la communication de For You Media Africa, avec des recommandations actionnables',
+            'Suivi attentif des retours (portée, engagement) pour faire évoluer la stratégie en continu'
         ],
         highlight: 'Expérience internationale'
     },
@@ -28,10 +28,10 @@ export const experienceData: Experience[] = [
         location: 'Rufisque, Sénégal',
         period: 'Déc. 2023 – Mai 2024',
         description: [
-            'Conception et développement du site web de l\'entreprise avec une interface responsive',
-            'Optimisation SEO du site et de l\'application mobile',
-            'Création et animation des comptes Facebook, LinkedIn et Instagram',
-            'Amélioration du trafic organique de +30% en 3 mois grâce à une stratégie de contenu ciblée'
+            'Imagination et développement complet d\'une vitrine web moderne, fluide et agréable à parcourir sur tous les écrans',
+            'Mise en place d\'une stratégie SEO bienveillante pour aider l\'application et le site à trouver naturellement leur public',
+            'Élaboration d\'une voix de marque authentique sur Facebook, LinkedIn et Instagram',
+            'Fidélisation et croissance naturelle (+30% de visites en 3 mois) grâce à des contenus qui résonnent avec l\'audience'
         ],
         highlight: '+30% trafic organique en 3 mois'
     },
@@ -41,9 +41,9 @@ export const experienceData: Experience[] = [
         location: 'Thiès, Sénégal',
         period: 'Nov. 2022 – Juin 2023',
         description: [
-            'Enseignement des bases de l\'informatique et de la bureautique à des élèves du primaire',
-            'Initiation aux logiciels Word, Excel, Paint',
-            'Création de supports pédagogiques adaptés'
+            'Partage de ma passion pour le numérique en initiant de jeunes élèves du primaire aux bases de l\'informatique',
+            'Découverte ludique et bienveillante des outils de création et de bureautique (Word, Excel, Paint)',
+            'Conception de supports d\'apprentissage imagés, colorés et adaptés au rythme de chaque enfant'
         ]
     }
 ];

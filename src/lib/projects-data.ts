@@ -3,43 +3,50 @@ export interface Project {
     description: string;
     longDescription: string;
     technologies: string[];
-    githubUrl: string;
+    githubUrl?: string;
     liveUrl?: string;
     image?: string;
 }
 
 export const projectsData: Project[] = [
     {
+        title: 'Bëgg Lire (Plateforme Littéraire)',
+        description: 'Une application pensée pour connecter les passionnés de lecture.',
+        longDescription: 'Bëgg Lire est né de la volonté de simplifier la gestion de bibliothèques personnelles. En utilisant Laravel et React, j\'ai créé un espace fluide où l\'ajout d\'un livre se fait en un clin d\'œil grâce à la reconnaissance ISBN. Le tableau de bord administrateur a été pensé pour être aussi intuitif que performant.',
+        technologies: ['Laravel', 'React', 'Vite', 'Tailwind CSS', 'Google Books API'],
+        image: '/images/projects/begglire.jpg'
+    },
+    {
+        title: 'Ghost Production',
+        description: 'Optimiser la visibilité en ligne avec élégance.',
+        longDescription: 'Pour Ghost Production, l\'objectif était de rendre leur vitrine digitale aussi qualitative que leurs services. J\'ai mis en place une stratégie SEO sur mesure, garantissant que leur site se charge instantanément et s\'affiche parfaitement sur les réseaux sociaux, tout en ciblant leur public local.',
+        technologies: ['SEO Local', 'JSON-LD', 'WebP/AVIF', 'OpenGraph'],
+        image: '/images/projects/ghost.jpg',
+        liveUrl: 'https://ghostprodsn.com/'
+    },
+    {
+        title: 'DepannXpress',
+        description: 'Une plateforme d\'urgence repensée pour la serrénité.',
+        longDescription: 'Quand on a besoin d\'un dépannage, le parcours utilisateur doit être sans friction. Lors de la refonte de DepannXpress, mon but a été d\'offrir une navigation rassurante et ultra-fluide. J\'ai restructuré leur présence pour être trouvables immédiatement dans les moments critiques.',
+        technologies: ['Next.js', 'React', 'SEO Local', 'Tailwind CSS'],
+        image: '/images/projects/depannxpress.jpg',
+        liveUrl: 'https://depannxpress.sn/'
+    },
+    {
         title: 'Teranga Blues',
-        description: 'Blog moderne de réflexions et société',
-        longDescription: 'Plateforme moderne de blogging avec Next.js, MDX, et un système de commentaires intégré. Design dark avec esthétique contemplative et expérience de lecture fluide.',
+        description: 'Un espace de réflexion et de partage sociétal.',
+        longDescription: 'Teranga Blues est un projet de cœur, conçu comme un journal numérique moderne. J\'ai voulu créer une atmosphère paisible, propice à la lecture et à l\'échange d\'idées. La technologie s\'efface ici au profit du contenu, offrant une expérience immersive et accessible.',
         technologies: ['Next.js', 'TypeScript', 'MDX', 'Tailwind CSS', 'Netlify'],
         githubUrl: 'https://github.com/traffy221/blog-teranga-blues',
         liveUrl: 'https://terangablues.netlify.app/',
-        image: '/images/teranga-blues.jpg'
+        image: '/images/projects/teranga-blues.jpg'
     },
     {
         title: 'Kwingo Pay',
-        description: 'SaaS Marketing & Dashboard WhatsApp',
-        longDescription: 'Plateforme SaaS complète pour la gestion de campagnes marketing WhatsApp. Dashboard analytique, gestion de templates, automatisation de campagnes de masse et CRM intégré.',
+        description: 'Simplifier la communication client au quotidien.',
+        longDescription: 'Comment rapprocher les entreprises de leurs clients ? Avec Kwingo Pay, j\'ai participé à concevoir un outil permettant de gérer des campagnes WhatsApp de manière éthique et organisée. L\'interface a été imaginée pour réduire la charge mentale des équipes commerciales.',
         technologies: ['Next.js', 'Node.js', 'Supabase', 'PostgreSQL', 'WhatsApp API'],
         githubUrl: 'https://github.com/traffy221/Projet-KwingoPay',
-        image: '/images/kwingo.jpg'
-    },
-    {
-        title: 'H-Flix',
-        description: 'Application mobile de recommandation de films par humeur',
-        longDescription: 'Application mobile recommandant des films en fonction de l\'humeur de l\'utilisateur. Tableau de bord administrateur en React pour la gestion des films et des émotions.',
-        technologies: ['React.js', 'Flutter', 'Firebase'],
-        githubUrl: 'https://github.com/traffy221/H-Flix',
-        image: '/images/h-flix.jpg'
-    },
-    {
-        title: 'Service-Web Électoral',
-        description: 'Plateforme de suivi d\'élections en temps réel',
-        longDescription: 'Plateforme permettant la visualisation des résultats électoraux en temps réel avec authentification sécurisée et gestion des utilisateurs.',
-        technologies: ['Angular', 'Laravel'],
-        githubUrl: 'https://github.com/traffy221/Service-Web-',
-        image: '/images/service-web.jpg'
+        image: '/images/projects/kwingo.jpg'
     }
 ];

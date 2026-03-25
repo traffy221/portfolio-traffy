@@ -3,10 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
-  --accent: #3b82f6;
-  --accent-secondary: #8b5cf6;
+  /* Charte Graphique: Premium Engineer */
+  --background: #ffffff; /* White */
+  --foreground: #0f172a; /* Slate 900 */
+  --accent-indigo: #6366F1;
+  --accent-gold: #F59E0B;
 }
 
 * {
@@ -38,16 +39,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #f4f4f5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #d4d4d8;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #a1a1aa;
 }
 
 /* Animations */
@@ -97,14 +98,33 @@ body {
   animation: float 6s ease-in-out infinite;
 }
 
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
 /* Card Styles */
 .card-premium {
-  @apply relative bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-2xl overflow-hidden transition-all duration-500;
+  @apply relative bg-white/60 backdrop-blur-xl border border-rose-100/50 rounded-3xl overflow-hidden transition-all duration-500 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
 }
 
 .card-premium:hover {
-  @apply border-zinc-700 shadow-xl;
-  transform: translateY(-2px);
+  @apply border-rose-200/60 shadow-[0_20px_40px_rgb(0,0,0,0.08)];
+  transform: translateY(-4px);
 }
 
 /* Gradient Text */
@@ -114,7 +134,35 @@ body {
 
 /* Glass Effect */
 .glass {
-  @apply bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/50;
+  @apply bg-white/40 backdrop-blur-2xl border border-white/60 shadow-sm rounded-3xl;
+}
+
+.glass-premium {
+  @apply bg-white/70 backdrop-blur-3xl border border-white/80 shadow-[0_8px_32px_rgba(0,0,0,0.05)] rounded-3xl;
+}
+
+/* Card Sahara Gold Hover Effect -> Soft Amber Hover */
+.card-gold-hover {
+  @apply transition-all duration-500 border border-amber-100/30 rounded-3xl;
+}
+
+.card-gold-hover:hover {
+  @apply border-amber-200/50 shadow-[0_10px_30px_rgba(251,191,36,0.15)];
+  transform: translateY(-4px);
+}
+
+/* Typography Utilities */
+.font-heading {
+  font-family: var(--font-heading), sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), monospace;
+}
+
+.font-body {
+  font-family: var(--font-body), sans-serif;
+  @apply tracking-[0.015em];
 }
 
 /* Focus States */

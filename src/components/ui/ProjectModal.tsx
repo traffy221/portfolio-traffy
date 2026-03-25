@@ -50,11 +50,11 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onClose })
                                 onClick={onClose}
                                 className="absolute top-4 right-4 p-2 hover:bg-zinc-900 rounded-full transition-colors z-10"
                             >
-                                <X className="w-5 h-5 text-zinc-400 hover:text-white" />
+                                <X className="w-5 h-5 text-zinc-400 hover:text-slate-900" />
                             </button>
 
                             <div className="p-8 md:p-12">
-                                <h2 className="text-3xl font-bold text-white mb-2">{project.title}</h2>
+                                <h2 className="text-3xl font-bold text-slate-900 mb-2">{project.title}</h2>
                                 <div className="h-1 w-12 bg-zinc-800 mb-8" />
 
                                 <p className="text-zinc-300 leading-relaxed mb-8">

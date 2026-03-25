@@ -32,7 +32,7 @@ const Section: React.FC<SectionProps> = ({
                     <div className="mb-16 md:mb-24">
                         {/* Minimalist Header */}
                         {title && (
-                            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">
+                            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-slate-900">
                                 {title}
                             </h2>
                         )}
