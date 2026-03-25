@@ -56,6 +56,15 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${outfit.variable} ${plusJakartaSans.variable} ${spaceMono.variable}`} suppressHydrationWarning>
       <body className="bg-stone-50 text-zinc-800 antialiased font-body selection:bg-rose-200/50 selection:text-zinc-900 cursor-none">
+        {/* Hidden form for Netlify Forms detection (bot can't see React-rendered forms) */}
+        <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+          <input type="hidden" name="form-name" value="contact" />
+          <input name="bot-field" />
+          <input name="name" />
+          <input name="email" />
+          <input name="subject" />
+          <textarea name="message"></textarea>
+        </form>
         <CustomCursor />
         {children}
       </body>
