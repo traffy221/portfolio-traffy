@@ -2,54 +2,63 @@
 
 import React from 'react';
 import { educationData } from '@/lib/education-data';
-import { GraduationCap, Building2, Calendar, Award } from 'lucide-react';
+import { GraduationCap, Building2, Award, CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const Education: React.FC = () => {
     return (
-        <section id="education" className="py-32 px-6 relative bg-white overflow-hidden">
-            {/* Background Accent */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#F59E0B]/5 rounded-full blur-[150px] pointer-events-none"></div>
+        <section id="education" className="py-24 px-6 lg:px-12 bg-[#0A0A0F] relative overflow-hidden">
+            {/* Background Grid & Glows */}
+            <div className="absolute inset-0 bg-dot opacity-50 pointer-events-none"></div>
+            <div className="absolute top-1/2 left-0 w-[450px] h-[450px] bg-violet-500/[0.04] rounded-full blur-[140px] pointer-events-none"></div>
 
-            <div className="max-w-5xl mx-auto relative z-10">
-                {/* Section Header */}
-                <div className="mb-20">
-                    <p className="text-[#F59E0B] font-mono-tech text-xs font-bold mb-4 tracking-[0.3em] uppercase">Formation</p>
-                    <h2 className="text-4xl md:text-6xl font-heading font-bold text-slate-900 mb-6">
-                        Diplômes <span className="text-slate-900/20">& Certifications</span>
+            <div className="max-w-7xl mx-auto relative z-10">
+                {/* Header */}
+                <div className="mb-16">
+                    <p className="text-violet-400 font-[family-name:var(--font-mono)] text-xs font-bold mb-3 tracking-[0.3em] uppercase">
+                        Parcours Académique
+                    </p>
+                    <h2 className="text-4xl md:text-6xl font-[family-name:var(--font-heading)] font-extrabold text-[#F0F0F5] tracking-tight">
+                        Diplômes &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">Formations</span>
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {educationData.map((edu, index) => (
-                        <div
-                            key={index}
-                            className="group relative glass-premium p-8 rounded-[2rem] border border-slate-200 hover:border-[#F59E0B]/30 transition-all duration-500 flex flex-col justify-between"
+                        <motion.div
+                            key={edu.degree}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: index * 0.1 }}
+                            className="group bg-[#111118]/80 backdrop-blur-xl p-8 rounded-3xl border border-white/[0.06] hover:border-violet-500/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.12)] transition-all duration-500 flex flex-col justify-between"
                         >
                             <div>
-                                <div className="flex items-center justify-between mb-8">
-                                    <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-[#F59E0B] group-hover:scale-110 transition-transform">
-                                        <GraduationCap className="w-7 h-7" />
+                                <div className="flex items-center justify-between mb-6">
+                                    <div className="w-12 h-12 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform">
+                                        <GraduationCap className="w-6 h-6" />
                                     </div>
-                                    <span className="px-3 py-1.5 bg-slate-100 rounded-full border border-slate-200 text-[10px] font-mono-tech text-slate-600">
+                                    <span className="px-3 py-1 bg-white/[0.04] rounded-lg border border-white/[0.06] text-[10px] font-[family-name:var(--font-mono)] font-bold text-[#8888A0]">
                                         {edu.period}
                                     </span>
                                 </div>
 
-                                <h3 className="text-xl font-heading font-bold text-slate-900 mb-3 group-hover:text-[#F59E0B] transition-colors leading-tight">
+                                <h3 className="text-xl font-[family-name:var(--font-heading)] font-extrabold text-[#F0F0F5] mb-3 group-hover:text-cyan-400 transition-colors leading-tight">
                                     {edu.degree}
                                 </h3>
 
-                                <p className="flex items-center gap-2 text-[#6366F1] font-body font-medium text-sm mb-6">
-                                    <Building2 className="w-4 h-4" />
-                                    {edu.institution}
+                                <p className="flex items-center gap-2 text-violet-300 font-[family-name:var(--font-body)] font-medium text-sm mb-6">
+                                    <Building2 className="w-4 h-4 text-violet-400 shrink-0" />
+                                    <span>{edu.institution} — {edu.location}</span>
                                 </p>
                             </div>
 
-                            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs rounded-xl font-mono-tech w-max">
-                                <Award className="w-4 h-4" />
-                                {edu.status}
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs rounded-xl font-[family-name:var(--font-mono)] font-semibold w-max">
+                                <CheckCircle2 className="w-3.5 h-3.5" />
+                                {edu.status || 'Diplôme Obtenu'}
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>

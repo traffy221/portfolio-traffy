@@ -28,16 +28,16 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Papa Daouda NDIAYE - Architecte Logiciel Premium",
-  description: "Consultant Ingénieur Digital. Je construis des architectures numériques scalables et transforme la logique en performance.",
-  keywords: ["Papa Daouda NDIAYE", "Architecte Logiciel", "Développeur Full Stack", "Next.js", "Consultant Digital"],
+  title: "Papa Daouda NDIAYE — Développeur Full-Stack · Next.js · Node.js · SaaS",
+  description: "Développeur Full-Stack spécialisé en Next.js, React, Node.js, TypeScript et PostgreSQL. Conception de plateformes SaaS multi-tenant, API REST et systèmes temps réel. Basé à Thiès, Sénégal.",
+  keywords: ["Papa Daouda NDIAYE", "Développeur Full-Stack", "Next.js", "Node.js", "SaaS", "Multi-tenant", "React", "TypeScript", "PostgreSQL", "Supabase", "Sénégal"],
   authors: [{ name: "Papa Daouda NDIAYE" }],
   creator: "Papa Daouda NDIAYE",
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    title: "Papa Daouda NDIAYE - Architecte Logiciel Premium",
-    description: "Je construis des architectures numériques scalables. De l'API Bëgg Lire au SEO de Ghost Production.",
+    title: "Papa Daouda NDIAYE — Développeur Full-Stack · Next.js · Node.js · SaaS",
+    description: "Développeur Full-Stack spécialisé en conception de plateformes SaaS multi-tenant, API REST et systèmes temps réel. Next.js, Node.js, TypeScript, PostgreSQL.",
     siteName: "Papa Daouda NDIAYE Portfolio",
   },
 };
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FAFAF9",
+  themeColor: "#050508",
 };
 
 export default function RootLayout({
@@ -55,8 +55,34 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={`${outfit.variable} ${plusJakartaSans.variable} ${spaceMono.variable}`} suppressHydrationWarning>
-      <body className="bg-stone-50 text-zinc-800 antialiased font-body selection:bg-rose-200/50 selection:text-zinc-900 cursor-none">
-        {/* Hidden form for Netlify Forms detection (bot can't see React-rendered forms) */}
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Papa Daouda NDIAYE',
+              jobTitle: 'Développeur Full-Stack',
+              url: 'https://traffy-portfolio.netlify.app',
+              email: 'daouda.papan@gmail.com',
+              telephone: '+221777443392',
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Thiès',
+                addressCountry: 'SN'
+              },
+              sameAs: [
+                'https://github.com/traffy221',
+                'https://www.linkedin.com/in/papa-daouda-ndiaye-43711b208/'
+              ],
+              knowsAbout: ['Next.js', 'React', 'Node.js', 'TypeScript', 'PostgreSQL', 'SaaS', 'Multi-tenant Architecture']
+            })
+          }}
+        />
+      </head>
+      <body className="bg-[#050508] text-[#F0F0F5] antialiased font-body cursor-none">
+        {/* Hidden form for Netlify Forms detection */}
         <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
           <input type="hidden" name="form-name" value="contact" />
           <input name="bot-field" />
