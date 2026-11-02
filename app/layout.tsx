@@ -1,43 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
+import { League_Gothic, Hanken_Grotesk, Sometype_Mono } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/ui/CustomCursor";
 
-const outfit = Outfit({
+const leagueGothic = League_Gothic({
   subsets: ["latin"],
-  variable: "--font-heading",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
   display: 'swap',
-  adjustFontFallback: false,
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
   variable: "--font-body",
   weight: ["400", "500", "600"],
   display: 'swap',
-  adjustFontFallback: false,
 });
 
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
+const sometypeMono = Sometype_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  weight: ["400", "500"],
   display: 'swap',
-  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
-  title: "Papa Daouda NDIAYE — Développeur Full-Stack · Next.js · Node.js · SaaS",
-  description: "Développeur Full-Stack spécialisé en Next.js, React, Node.js, TypeScript et PostgreSQL. Conception de plateformes SaaS multi-tenant, API REST et systèmes temps réel. Basé à Thiès, Sénégal.",
-  keywords: ["Papa Daouda NDIAYE", "Développeur Full-Stack", "Next.js", "Node.js", "SaaS", "Multi-tenant", "React", "TypeScript", "PostgreSQL", "Supabase", "Sénégal"],
+  title: "Papa Daouda NDIAYE — Développeur Full-Stack freelance · Sénégal",
+  description: "Développeur Full-Stack freelance basé à Thiès, Sénégal. Sites rapides, plateformes SaaS, paiements Mobile Money et SEO technique avec Next.js, React, Node.js et Laravel.",
+  keywords: ["Papa Daouda NDIAYE", "Développeur Full-Stack", "Freelance", "Sénégal", "Next.js", "React", "Node.js", "Laravel", "SaaS", "Mobile Money", "SEO"],
   authors: [{ name: "Papa Daouda NDIAYE" }],
   creator: "Papa Daouda NDIAYE",
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    title: "Papa Daouda NDIAYE — Développeur Full-Stack · Next.js · Node.js · SaaS",
-    description: "Développeur Full-Stack spécialisé en conception de plateformes SaaS multi-tenant, API REST et systèmes temps réel. Next.js, Node.js, TypeScript, PostgreSQL.",
+    title: "Papa Daouda NDIAYE — Développeur Full-Stack freelance · Sénégal",
+    description: "Sites rapides, plateformes SaaS, paiements Mobile Money et SEO technique. Next.js, React, Node.js, Laravel.",
     siteName: "Papa Daouda NDIAYE Portfolio",
   },
 };
@@ -45,7 +40,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050508",
+  themeColor: "#0B0B09",
 };
 
 export default function RootLayout({
@@ -54,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${outfit.variable} ${plusJakartaSans.variable} ${spaceMono.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${leagueGothic.variable} ${hankenGrotesk.variable} ${sometypeMono.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -63,7 +58,7 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'Person',
               name: 'Papa Daouda NDIAYE',
-              jobTitle: 'Développeur Full-Stack',
+              jobTitle: 'Développeur Full-Stack freelance',
               url: 'https://traffy-portfolio.netlify.app',
               email: 'daouda.papan@gmail.com',
               telephone: '+221777443392',
@@ -76,12 +71,12 @@ export default function RootLayout({
                 'https://github.com/traffy221',
                 'https://www.linkedin.com/in/papa-daouda-ndiaye-43711b208/'
               ],
-              knowsAbout: ['Next.js', 'React', 'Node.js', 'TypeScript', 'PostgreSQL', 'SaaS', 'Multi-tenant Architecture']
+              knowsAbout: ['Next.js', 'React', 'Node.js', 'Laravel', 'TypeScript', 'PostgreSQL', 'SaaS', 'Mobile Money', 'SEO technique']
             })
           }}
         />
       </head>
-      <body className="bg-[#050508] text-[#F0F0F5] antialiased font-body cursor-none">
+      <body className="grain bg-ink text-paper antialiased font-sans">
         {/* Hidden form for Netlify Forms detection */}
         <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
           <input type="hidden" name="form-name" value="contact" />
@@ -91,7 +86,6 @@ export default function RootLayout({
           <input name="subject" />
           <textarea name="message"></textarea>
         </form>
-        <CustomCursor />
         {children}
       </body>
     </html>

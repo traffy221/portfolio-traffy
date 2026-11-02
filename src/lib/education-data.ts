@@ -11,7 +11,7 @@ export const educationData: Education[] = [
         degree: 'Master en Génie Logiciel',
         institution: 'Université Iba Der Thiam',
         location: 'Thiès',
-        period: '2021 – 2024',
+        period: '2021 – 2023',
         status: 'Terminé'
     },
     {
