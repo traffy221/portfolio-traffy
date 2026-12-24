@@ -1,24 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { League_Gothic, Hanken_Grotesk, Sometype_Mono } from "next/font/google";
+import { Cabin, Shrikhand } from "next/font/google";
 import "./globals.css";
 
-const leagueGothic = League_Gothic({
+const shrikhand = Shrikhand({
   subsets: ["latin"],
+  weight: "400",
   variable: "--font-display",
   display: 'swap',
 });
 
-const hankenGrotesk = Hanken_Grotesk({
+const cabin = Cabin({
   subsets: ["latin"],
   variable: "--font-body",
-  weight: ["400", "500", "600"],
-  display: 'swap',
-});
-
-const sometypeMono = Sometype_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500"],
   display: 'swap',
 });
 
@@ -40,7 +33,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0B0B09",
+  themeColor: "#A81F33",
 };
 
 export default function RootLayout({
@@ -49,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${leagueGothic.variable} ${hankenGrotesk.variable} ${sometypeMono.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${shrikhand.variable} ${cabin.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -76,13 +69,14 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="grain bg-ink text-paper antialiased font-sans">
+      <body className="antialiased font-sans">
         {/* Hidden form for Netlify Forms detection */}
         <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
           <input type="hidden" name="form-name" value="contact" />
           <input name="bot-field" />
           <input name="name" />
           <input name="email" />
+          <input name="phone" />
           <input name="subject" />
           <textarea name="message"></textarea>
         </form>

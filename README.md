@@ -8,9 +8,10 @@ The site itself is in French. It is a single static page covering selected proje
 
 ## Features
 
-- Dark, cinematic design with film grain and a single taxi-yellow accent
-- Pointer-driven spotlight on the hero title
-- Live previews of selected client sites on large screens, with a static capture as fallback
+- A 3D *car rapide*, the painted Senegalese minibus, that drives from project to project as you scroll
+- The trip lasts a full day, from sunset to sunset: sky, sun, moon and scenery follow the hour, with each project shown on a roadside billboard
+- Live client sites that open in a dialog on large screens
+- Static captures when WebGL is unavailable
 - Contact form handled by Netlify Forms, with no backend
 - Responsive layout and reduced-motion support
 - Downloadable CV
@@ -22,9 +23,9 @@ The site itself is in French. It is a single static page covering selected proje
 | Framework | Next.js 16 (App Router, static export), React 19 |
 | Language | TypeScript |
 | Styling | Tailwind CSS 3 |
-| Animation | Framer Motion |
+| 3D | Three.js (procedural models, no external 3D assets) |
 | Icons | Lucide React |
-| Fonts | League Gothic, Hanken Grotesk, Sometype Mono |
+| Fonts | Shrikhand, Cabin |
 | Hosting | Netlify |
 
 ## Getting started
@@ -47,6 +48,7 @@ Then open http://localhost:3000.
 | `npm run dev` | Start the development server |
 | `npm run build` | Type-check and export the static site to `out/` |
 | `npm run lint` | Run ESLint |
+| `npm run captures` | Retake the project screenshots (needs Chrome and Node.js 22.18+) |
 
 The site is a static export, so `npm start` does not apply. To check a production build locally, serve `out/` with any static file server, for example `npx serve out`.
 
@@ -56,12 +58,19 @@ The site is a static export, so `npm start` does not apply. To check a productio
 app/                    Layout, metadata, global styles and the page
 src/components/         Header and Footer
 src/components/sections Hero, Projects, Services, Journey, Contact
-src/components/ui       LivePreview, Tape
+src/components/scene    3D backdrop, driven by scroll
+src/components/ui       Buttons, live site dialog, painted motifs
+src/lib/scene/          Bus, painted textures and world
+src/lib/journey-stops.ts Hour, light and colours of each stop
 src/lib/                Content: projects, experience, education, skills
 public/                 CV and project captures
 ```
 
 To update the site's projects, experience, education or skills, edit the files in `src/lib/`.
+
+## Project screenshots
+
+The `captures.yml` GitHub Actions workflow retakes the screenshots every day and commits only the ones that visibly changed, which triggers a Netlify deploy. It can also be run by hand from the Actions tab. If a site is down, its previous image is kept.
 
 ## Deployment
 
