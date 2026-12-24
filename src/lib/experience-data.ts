@@ -24,7 +24,7 @@ export const experienceData: Experience[] = [
     {
         role: 'Community Manager & Communication',
         company: 'PURS',
-        location: 'Cameroun, à distance',
+        location: 'Cameroun',
         period: 'Juin 2024 – Déc. 2024',
         summary: 'Stratégie digitale multi-plateformes et analyse des campagnes.',
     },
