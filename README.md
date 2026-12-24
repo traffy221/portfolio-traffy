@@ -1,164 +1,76 @@
-# 🚀 Portfolio - Papa Daouda NDIAYE
+# Papa Daouda NDIAYE — Portfolio
 
-<div align="center">
+Personal portfolio of a freelance full-stack developer based in Thiès, Senegal.
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Netlify](https://img.shields.io/badge/Netlify-Ready-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
+**Live site:** https://traffy-portfolio.netlify.app
 
-**Portfolio personnel d'un Architecte Logiciel & Stratège Digital basé au Sénégal**
+The site itself is in French. It is a single static page covering selected projects, services, background and contact.
 
-[🌐 Voir le site](https://portfolio-traffy.netlify.app) · [📧 Contact](mailto:daouda.papan@gmail.com) · [💼 LinkedIn](https://www.linkedin.com/in/papa-daouda-ndiaye-43711b208/)
+## Features
 
-</div>
+- Dark, cinematic design with film grain and a single taxi-yellow accent
+- Pointer-driven spotlight on the hero title
+- Live previews of selected client sites on large screens, with a static capture as fallback
+- Contact form handled by Netlify Forms, with no backend
+- Responsive layout and reduced-motion support
+- Downloadable CV
 
----
+## Tech stack
 
-## ✨ Aperçu
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js 16 (App Router, static export), React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS 3 |
+| Animation | Framer Motion |
+| Icons | Lucide React |
+| Fonts | League Gothic, Hanken Grotesk, Sometype Mono |
+| Hosting | Netlify |
 
-Portfolio moderne et responsive présentant mes compétences, projets et parcours professionnel. Conçu avec une esthétique minimaliste et des animations fluides.
+## Getting started
 
-### 🎯 Fonctionnalités
-
-- 🌙 **Design Dark Mode** - Interface élégante sur fond noir
-- 📱 **100% Responsive** - Optimisé pour tous les appareils
-- ⚡ **Performance** - Score Lighthouse optimisé
-- 🎨 **Animations fluides** - Transitions et hover effects modernes
-- 🔍 **SEO optimisé** - Métadonnées complètes (Open Graph, Twitter)
-- 📄 **CV téléchargeable** - PDF accessible en un clic
-
----
-
-## 🛠️ Stack Technique
-
-| Catégorie | Technologies |
-|-----------|-------------|
-| **Framework** | Next.js 16 (App Router) |
-| **Langage** | TypeScript |
-| **Styling** | Tailwind CSS |
-| **Icons** | Lucide React |
-| **Fonts** | Inter (Google Fonts via next/font) |
-| **Déploiement** | Netlify |
-
----
-
-## 📁 Structure du Projet
-
-```
-portfolio-traffy/
-├── 📂 app/                    # Pages Next.js (App Router)
-│   ├── globals.css            # Styles globaux
-│   ├── layout.tsx             # Layout principal
-│   └── page.tsx               # Page d'accueil
-├── 📂 src/
-│   ├── 📂 components/
-│   │   ├── Header.tsx         # Navigation sticky
-│   │   ├── Footer.tsx         # Pied de page
-│   │   └── 📂 sections/       # Sections du portfolio
-│   │       ├── Hero.tsx       # Section héro
-│   │       ├── Skills.tsx     # Compétences
-│   │       ├── Projects.tsx   # Projets
-│   │       ├── Experience.tsx # Expérience pro
-│   │       ├── Education.tsx  # Formation
-│   │       └── Contact.tsx    # Contact
-│   └── 📂 lib/                # Données et utilitaires
-│       ├── projects-data.ts
-│       ├── skills-data.ts
-│       ├── experience-data.ts
-│       └── education-data.ts
-├── 📂 public/                 # Assets statiques
-│   └── cv.pdf                 # CV téléchargeable
-├── netlify.toml               # Config Netlify
-├── tailwind.config.ts         # Config Tailwind
-└── package.json
-```
-
----
-
-## 🚀 Installation & Développement
-
-### Prérequis
-
-- Node.js 18+
-- npm ou yarn
-
-### Installation
+Requires Node.js 22 (see `.nvmrc`).
 
 ```bash
-# Cloner le repo
 git clone https://github.com/traffy221/portfolio-traffy.git
-
-# Accéder au dossier
 cd portfolio-traffy
-
-# Installer les dépendances
 npm install
-
-# Lancer le serveur de développement
 npm run dev
 ```
 
-Ouvrir [http://localhost:3000](http://localhost:3000) dans votre navigateur.
+Then open http://localhost:3000.
 
-### Scripts disponibles
+## Scripts
 
-| Commande | Description |
-|----------|-------------|
-| `npm run dev` | Démarre le serveur de développement |
-| `npm run build` | Build de production |
-| `npm start` | Démarre le serveur de production |
-| `npm run lint` | Vérifie le code avec ESLint |
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and export the static site to `out/` |
+| `npm run lint` | Run ESLint |
 
----
+The site is a static export, so `npm start` does not apply. To check a production build locally, serve `out/` with any static file server, for example `npx serve out`.
 
-## 🌐 Déploiement sur Netlify
+## Project structure
 
-Le projet est configuré pour un déploiement automatique sur Netlify.
-
-### Méthode 1 : Déploiement automatique
-
-1. Connectez votre compte GitHub à Netlify
-2. Importez ce repository
-3. Netlify détecte automatiquement la configuration
-4. Cliquez sur **Deploy**
-
-### Méthode 2 : Déploiement CLI
-
-```bash
-# Installer Netlify CLI
-npm install -g netlify-cli
-
-# Se connecter
-netlify login
-
-# Déployer
-netlify deploy --prod
+```
+app/                    Layout, metadata, global styles and the page
+src/components/         Header and Footer
+src/components/sections Hero, Projects, Services, Journey, Contact
+src/components/ui       LivePreview, Tape
+src/lib/                Content: projects, experience, education, skills
+public/                 CV and project captures
 ```
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/traffy221/portfolio-traffy)
+To update the site's projects, experience, education or skills, edit the files in `src/lib/`.
 
----
+## Deployment
 
-## 📬 Contact
+Netlify builds and deploys every push to `main`, using the settings in `netlify.toml` (`npm run build`, published from `out/`).
 
-**Papa Daouda NDIAYE**
+The contact form relies on a hidden HTML form in `app/layout.tsx` that Netlify detects at deploy time. Keep its fields in sync with `src/components/sections/Contact.tsx`.
 
-- 📧 Email: [daouda.papan@gmail.com](mailto:daouda.papan@gmail.com)
-- 💼 LinkedIn: [Papa Daouda NDIAYE](https://www.linkedin.com/in/papa-daouda-ndiaye-43711b208/)
-- 🐙 GitHub: [@traffy221](https://github.com/traffy221)
-- 📍 Localisation: Dakar, Sénégal 🇸🇳
+## Contact
 
----
-
-## 📄 Licence
-
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
-
----
-
-<div align="center">
-
-**Fait avec ❤️ au Sénégal**
-
-</div>
+- Email: [daouda.papan@gmail.com](mailto:daouda.papan@gmail.com)
+- LinkedIn: [Papa Daouda Ndiaye](https://www.linkedin.com/in/papa-daouda-ndiaye-43711b208/)
+- GitHub: [@traffy221](https://github.com/traffy221)
