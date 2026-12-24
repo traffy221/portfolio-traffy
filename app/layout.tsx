@@ -43,7 +43,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={`${shrikhand.variable} ${cabin.variable}`} suppressHydrationWarning>
-      <head>
+      <body className="antialiased font-sans">
+        {/* Dans le body : Netlify insère un commentaire dans le head, ce qui casse l'hydratation si React le gère */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -68,8 +69,6 @@ export default function RootLayout({
             })
           }}
         />
-      </head>
-      <body className="antialiased font-sans">
         {/* Hidden form for Netlify Forms detection */}
         <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
           <input type="hidden" name="form-name" value="contact" />
