@@ -21,8 +21,8 @@ const LiveSite: React.FC<{ project: Project }> = ({ project }) => {
 
     return (
         <>
-            <button type="button" onClick={open} className="btn hidden lg:inline-flex bg-ink text-white hover:bg-white hover:text-ink">
-                Essayer le site ici
+            <button type="button" onClick={open} className="btn hidden lg:inline-flex bg-white text-ink hover:bg-sun">
+                Essayer ici
             </button>
             <dialog
                 ref={dialogRef}

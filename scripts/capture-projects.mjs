@@ -3,10 +3,12 @@
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import puppeteer from 'puppeteer-core';
+import { caseStudies } from '../src/lib/case-studies.ts';
 import { projectsData } from '../src/lib/projects-data.ts';
 
-const WIDTH = 1440;
-const HEIGHT = 900;
+const DESKTOP = { width: 1440, height: 900 };
+const MOBILE = { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+const PARALLEL = 4;         // pages ouvertes en même temps
 const SETTLE = 9000;        // laisse finir les animations d'entrée
 const MIN_CHANGE = 0.02;    // part de différence à partir de laquelle on remplace
 const MIN_DETAIL = 6;       // sous ce contraste, la page est considérée comme vide
@@ -51,13 +53,14 @@ const compare = async (before, after) => {
     }
 };
 
-const capture = async (project) => {
-    const file = new URL(`../public${project.poster}`, import.meta.url);
+const capture = async ({ title, url, image, mobile }) => {
+    const file = new URL(`../public${image}`, import.meta.url);
     const context = await browser.createBrowserContext();
     try {
         const page = await context.newPage();
-        await page.setViewport({ width: WIDTH, height: HEIGHT });
-        const response = await page.goto(project.liveUrl, { waitUntil: 'load', timeout: 45_000 });
+        const viewport = mobile ? MOBILE : DESKTOP;
+        await page.setViewport(viewport);
+        const response = await page.goto(url, { waitUntil: 'load', timeout: 45_000 });
         if (!response?.ok()) throw new Error(`réponse ${response?.status()}`);
         await new Promise((resolve) => setTimeout(resolve, SETTLE));
 
@@ -72,25 +75,31 @@ const capture = async (project) => {
         });
 
         const after = await page.screenshot({
-            type: 'webp', quality: 84, encoding: 'base64', clip: { x: 0, y: 0, width: WIDTH, height: HEIGHT },
+            type: 'webp', quality: 84, encoding: 'base64', clip: { x: 0, y: 0, width: viewport.width, height: viewport.height },
         });
         const before = existsSync(file) ? await readFile(file, 'base64') : null;
         const { change, detail } = await compare(before, after);
         if (detail < MIN_DETAIL) throw new Error('la page paraît vide');
 
         const percent = `${(change * 100).toFixed(1)} %`;
-        if (change < MIN_CHANGE) return `${project.title} : inchangé (${percent})`;
+        if (change < MIN_CHANGE) return `${title} : inchangé (${percent})`;
         await writeFile(file, after, 'base64');
-        return `${project.title} : mis à jour (${percent})`;
+        return `${title} : mis à jour (${percent})`;
     } catch (error) {
         // En cas de panne d'un site, on garde son ancienne image
-        return `${project.title} : image conservée, ${error.message}`;
+        return `${title} : image conservée, ${error.message}`;
     } finally {
         await context.close();
     }
 };
 
-const projects = projectsData.filter((project) => project.liveUrl && project.poster);
-const results = await Promise.all(projects.map(capture));
+const targets = [
+    ...projectsData.filter((project) => project.liveUrl && project.poster).map((project) => ({ title: project.title, url: project.liveUrl, image: project.poster })),
+    ...caseStudies.flatMap((study) => study.shots.map((shot) => ({ ...shot, title: `${study.slug}, ${shot.caption}` }))),
+];
+const results = [];
+await Promise.all(Array.from({ length: PARALLEL }, async () => {
+    for (let target = targets.shift(); target; target = targets.shift()) results.push(await capture(target));
+}));
 await browser.close();
 console.log(results.join('\n'));

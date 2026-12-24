@@ -99,4 +99,10 @@ export const momentAt = (position: number): Moment => {
     };
 };
 
+/** 18.75 devient « 18 h 45 », arrondi à cinq minutes. */
+export const formatHour = (hour: number) => {
+    const minutes = Math.round((hour % 24) * 12) * 5;
+    return `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')} h ${String(minutes % 60).padStart(2, '0')}`;
+};
+
 export const toCss = (color: Rgb) => `rgb(${color.map((c) => Math.round(c * 255)).join(' ')})`;

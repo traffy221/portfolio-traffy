@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { heroStop, momentAt, toCss } from '@/lib/journey-stops';
+import { formatHour, heroStop, momentAt, toCss } from '@/lib/journey-stops';
 import type { World } from '@/lib/scene/world';
 
 /* Deux coups de klaxon, synthétisés : aucun fichier audio à charger */
@@ -95,8 +95,7 @@ const SceneBackdrop: React.FC = () => {
             sun.style.opacity = (1 - dark).toFixed(3);
             nightSky.style.opacity = dark.toFixed(3);
             moon.style.transform = `translateY(${((1 - dark) * 30).toFixed(1)}svh)`;
-            const minutes = Math.round((moment.hour % 24) * 12) * 5;
-            const time = `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')} h ${String(minutes % 60).padStart(2, '0')}`;
+            const time = formatHour(moment.hour);
             if (clock && clock.textContent !== time) clock.textContent = time;
         };
 

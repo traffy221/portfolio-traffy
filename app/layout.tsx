@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cabin, Shrikhand } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const shrikhand = Shrikhand({
@@ -16,6 +17,8 @@ const cabin = Cabin({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
   title: "Papa Daouda NDIAYE — Développeur Full-Stack freelance · Sénégal",
   description: "Développeur Full-Stack freelance basé à Thiès, Sénégal. Sites rapides, plateformes SaaS, paiements Mobile Money et SEO technique avec Next.js, React, Node.js et Laravel.",
   keywords: ["Papa Daouda NDIAYE", "Développeur Full-Stack", "Freelance", "Sénégal", "Next.js", "React", "Node.js", "Laravel", "SaaS", "Mobile Money", "SEO"],
@@ -27,7 +30,10 @@ export const metadata: Metadata = {
     title: "Papa Daouda NDIAYE — Développeur Full-Stack freelance · Sénégal",
     description: "Sites rapides, plateformes SaaS, paiements Mobile Money et SEO technique. Next.js, React, Node.js, Laravel.",
     siteName: "Papa Daouda NDIAYE Portfolio",
+    url: '/',
+    images: [{ url: '/images/share/accueil.jpg', width: 1200, height: 630, alt: 'Papa Daouda Ndiaye, développeur full-stack au Sénégal' }],
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
@@ -53,7 +59,7 @@ export default function RootLayout({
               '@type': 'Person',
               name: 'Papa Daouda NDIAYE',
               jobTitle: 'Développeur Full-Stack freelance',
-              url: 'https://traffy-portfolio.netlify.app',
+              url: SITE_URL,
               email: 'daouda.papan@gmail.com',
               telephone: '+221777443392',
               address: {

@@ -1,15 +1,16 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 const navLinks = [
-    { label: 'Projets', href: '#projets' },
-    { label: 'Services', href: '#services' },
-    { label: 'Parcours', href: '#parcours' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Projets', href: '/#projets' },
+    { label: 'Services', href: '/#services' },
+    { label: 'Parcours', href: '/#parcours' },
+    { label: 'Contact', href: '/#contact' },
 ];
 
-const Header: React.FC = () => {
+const Header: React.FC<{ time?: string }> = ({ time = '18 h 45' }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeHref, setActiveHref] = useState('');
 
@@ -17,7 +18,7 @@ const Header: React.FC = () => {
     useEffect(() => {
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) setActiveHref(`#${entry.target.id}`);
+                if (entry.isIntersecting) setActiveHref(`/#${entry.target.id}`);
             });
         }, { rootMargin: '-50% 0px -50% 0px' });
         document.querySelectorAll('main > section[id]').forEach((section) => observer.observe(section));
@@ -40,12 +41,12 @@ const Header: React.FC = () => {
     return (
         <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
             <div className="flex items-start justify-between">
-                <a href="#top" className="relative z-10 pointer-events-auto min-h-12 px-5 sm:px-8 rounded-br-3xl flex items-center bg-ink text-white font-display text-lg hover:bg-sun hover:text-ink transition-colors">
+                <Link href="/#top" className="relative z-10 pointer-events-auto min-h-12 px-5 sm:px-8 rounded-br-3xl flex items-center bg-ink text-white font-display text-lg hover:bg-sun hover:text-ink transition-colors">
                     Papa Daouda
-                </a>
+                </Link>
 
-                {/* Heure du trajet, mise à jour par SceneBackdrop */}
-                <span id="journey-clock" aria-hidden="true" className="mr-auto -ml-6 min-h-12 pl-10 pr-5 rounded-br-3xl hidden sm:flex items-center bg-sun text-ink font-semibold tabular-nums">18 h 45</span>
+                {/* Heure du trajet, mise à jour par SceneBackdrop sur l'accueil */}
+                <span id="journey-clock" aria-hidden="true" className="mr-auto -ml-6 min-h-12 pl-10 pr-5 rounded-br-3xl hidden sm:flex items-center bg-sun text-ink font-semibold tabular-nums">{time}</span>
 
                 <nav aria-label="Navigation principale" className="pointer-events-auto hidden md:flex overflow-hidden rounded-bl-3xl bg-white text-ink">
                     {navLinks.map((link) => (

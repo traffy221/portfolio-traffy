@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "captures": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/capture-projects.mjs"
+    "captures": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/capture-projects.mjs",
+    "partage": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/share-images.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.561.0",

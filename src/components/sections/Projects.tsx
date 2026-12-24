@@ -1,7 +1,9 @@
 import React from 'react';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import LiveSite from '@/components/ui/LiveSite';
+import { findCaseStudy } from '@/lib/case-studies';
 import { projectStops } from '@/lib/journey-stops';
 import { projectsData } from '@/lib/projects-data';
 
@@ -36,6 +38,13 @@ const Projects: React.FC = () => (
 
                             {project.liveUrl && (
                                 <div className="mt-5 lg:mt-7 flex flex-wrap gap-2">
+                                    {findCaseStudy(project.slug) && (
+                                        <Link href={`/projets/${project.slug}`} className="btn bg-ink text-white hover:bg-sun hover:text-ink">
+                                            Voir le projet
+                                            <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                                            <span className="sr-only">{project.title}</span>
+                                        </Link>
+                                    )}
                                     {project.embeddable && <LiveSite project={project} />}
                                     <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn bg-white text-ink hover:bg-sun">
                                         Visiter le site
